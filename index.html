@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HyperNotify</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+<style>
+:root {
+  --bg-dark: #0b0b0f;
+  --glass-bg: rgba(255,255,255,0.08);
+  /* --glass-bg: rgb(154 154 154 / 8%); */
+  --glass-border: rgba(255,255,255,0.15);
+  --text-main: #ffffff;
+  --text-muted: #ffffffff;
+    --text-muted2: #a3a3a3ff;
+  --accent: #4da3ff;
+  --bg-third: #f67744;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display",
+               "Segoe UI", Roboto, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  /* background: radial-gradient(circle at top, #1a1a2e, var(--bg-dark)); */
+  background: radial-gradient(circle at top, #000093, var(--bg-dark));
+  color: var(--text-main);
+  line-height: 1.6;
+}
+
+/* ================= NAVBAR ================= */
+nav {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  max-width: 1100px;
+  z-index: 1000;
+  font-size: 25px;
+  font-weight: 600;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 24px;
+}
+
+.logo {
+  font-weight: 600;
+  font-size: 1.2rem;
+}
+
+.logo span {
+  color: var(--accent);
+}
+
+.nav-links {
+  display: flex;
+  gap: 25px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--text-muted);
+  font-size: 1.2rem;
+}
+
+.nav-links a:hover {
+  color: var(--text-main);
+}
+
+/* HAMBURGER */
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+}
+
+.menu-toggle span {
+  height: 2px;
+  width: 25px;
+  background: white;
+  margin: 4px 0;
+}
+
+/* ================= SECTIONS ================= */
+section {
+  padding: 90px 8%;
+}
+
+h1 {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+}
+
+h2 {
+  margin-bottom: 20px;
+}
+
+p {
+  color: var(--text-muted);
+}
+
+.glass {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(15px);
+  border-radius: 20px;
+  padding: 30px;
+}
+
+.glass_btn {
+  display: block;
+  width: 240px;
+  margin-top:10px;
+  background: #0100ff;
+  /* background: #000000ff; */
+  color: var(--text-main);
+  border: solid 2px #1b057cff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size:20px;
+}
+
+.glass_nav {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(15px);
+  border-radius: 20px;
+  padding: 10px, 10px;
+}
+
+/* HERO */
+.hero{
+  flex:1;
+  display:grid;
+  grid-template-columns:1.1fr 1fr;
+  align-items:center;
+  padding-top: 180px;
+  gap:40px;
+
+}
+
+.hero h5{
+  color:var(--gold);
+  margin-bottom:10px;
+}
+
+.hero h1{
+  font-size:64px;
+  line-height:1.1;
+  margin-bottom:20px;
+}
+
+.hero p{
+  color:var(--muted);
+  max-width:420px;
+}
+
+.hero button{
+  margin-top:30px;
+  background:var(--gold);
+  border:none;
+  padding:16px 34px;
+  border-radius:40px;
+  font-weight:600;
+  cursor:pointer;
+}
+
+.hero img{
+  width:100%;
+  max-width:500px;
+  float:right;
+}
+
+/* ================= FEATURES ================= */
+.features {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+  padding-top: 40px;
+  text-align: center;
+}
+
+.feature {
+  justify-self: center;
+  max-width: 220px;
+  padding: 20px;
+  border-radius: 16px;
+  transition: transform .3s ease;
+  font-size: 1.2rem;
+}
+
+
+.feature i{
+  font-size:26px;
+  color:var(--gold);
+  margin-bottom:15px;
+}
+
+.feature h4{
+  color:var(--gold);
+  margin-bottom:6px;
+}
+
+.feature p{
+  font-size:14px;
+  color:var(--muted);
+}
+
+/* GRID */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px,1fr));
+  gap: 25px;
+}
+
+/* GALLERY */
+.gallery img {
+  width: 100%;
+  border-radius: 15px;
+  opacity: 0.85;
+}
+.t-yellow{
+  color: var(--bg-third) !important;
+}
+/* BUTTON */
+button {
+  margin-top: 25px;
+  padding: 14px 30px;
+  border-radius: 30px;
+  border: none;
+  background: var(--accent);
+  font-weight: 600;
+  cursor: pointer;
+}
+.mb-h {
+  margin-bottom: -5px;
+}
+.span-small{
+  color: var(--text-muted2);
+  margin-bottom: 20px;
+}
+/* WHATSAPP */
+.whatsapp {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  background: #25D366;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  color: #fff;
+  text-decoration: none;
+  z-index: 999;
+}
+
+
+.img-logo {
+  height:80px;
+}
+
+.r2 p {
+  color: #ffffffff !important;
+}
+
+@media (max-width: 900px) {
+  .features {
+    grid-template-columns: repeat(2, 1fr);
+    padding-top:20px;
+    gap:0;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .hero img {
+    margin: 0 auto;
+  }
+
+  .glass_btn {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: flex;
+  }
+
+  .img-logo {
+    height:60px;
+  }
+  
+  .nav-links a {
+    font-size: 1rem;
+  }
+  .nav-links {
+    position: absolute;
+    top: 70px;
+    right: 0;
+    flex-direction: column;
+    width: 100%;
+    padding: 20px;
+    display: none;
+  }
+
+  .nav-links.active {
+    display: flex;
+    /* background: white;
+    backdrop-filter: blur(15px); */  
+    background: rgb(8 9 65);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(15px);
+    border-radius: 20px;
+    padding: 30px;
+    border-radius: 20px;
+    margin-top: 33px;
+    z-index: 999;
+  }
+
+  .feature {
+    padding: 20px 12px;
+  }
+}
+
+@media (max-width: 500px) {
+  .hero h1 {
+    font-size: 42px;
+  }
+  section{
+    padding: 30px 8%;
+ }
+}
+
+/* Style untuk tombol bahasa */
+.lang-toggle {
+  display: flex;
+  gap: 10px;
+  margin-left: auto;
+}
+
+.lang-toggle button {
+  background-color: transparent;
+  border: 1px solid var(--text-main);
+  color: var(--text-main);
+  padding: 8px 16px;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-top: 0px;
+}
+
+.lang-toggle button:hover {
+  background-color: var(--accent);
+  color: white;
+}
+
+  .pricing-wrapper {
+        max-width: 1150px;
+        margin: auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 25px;
+    }
+
+    .pricing-card {
+        background: #020617;
+        border: 1px solid #1e293b;
+        border-radius: 16px;
+        padding: 32px;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        transition: 0.35s ease;
+    }
+
+    .pricing-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 25px 60px rgba(14,165,233,0.15);
+        border-color: #0ea5e9;
+    }
+
+    /* MOST POPULAR */
+    .popular {
+        border: 2px solid #22c55e;
+        box-shadow: 0 30px 70px rgba(34,197,94,0.25);
+    }
+
+    .badge {
+        position: absolute;
+        top: -14px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: linear-gradient(135deg, #22c55e, #16a34a);
+        color: #fff;
+        padding: 6px 16px;
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.3px;
+    }
+
+    .badge-right {
+        position: absolute;
+        top: 18px;
+        right: 18px;
+        background: linear-gradient(135deg, #22c55e, #16a34a);
+        color: #fff;
+        padding: 6px 14px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    h3 {
+        font-size: 26px;
+        margin: 0;
+        color: #f8fafc;
+    }
+
+    .old-price {
+        color: #94a3b8;
+        font-size: 14px;
+        margin-top: 10px;
+    }
+
+    .price {
+        font-size: 36px;
+        font-weight: 700;
+        margin: 12px 0;
+        color: #38bdf8;
+    }
+
+    .price span {
+        font-size: 16px;
+        font-weight: 400;
+        color: #94a3b8;
+    }
+
+    .desc {
+        font-size: 14px;
+        color: #cbd5f5;
+        margin-bottom: 24px;
+        line-height: 1.6;
+    }
+
+    ul {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 25px;
+    }
+
+    ul li {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 14px;
+        font-size: 14px;
+        color: #e5e7eb;
+    }
+
+    ul li::before {
+        content: "✔";
+        color: #22c55e;
+        font-weight: bold;
+        font-size: 15px;
+    }
+
+    .more {
+        color: #38bdf8;
+        font-size: 14px;
+        margin-bottom: 28px;
+        cursor: pointer;
+    }
+
+    .btn {
+        margin-top: auto;
+        padding: 15px;
+        border-radius: 10px;
+        font-size: 16px;
+        border: none;
+        cursor: pointer;
+        color: #020617;
+        background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+        font-weight: 600;
+        transition: 0.3s ease;
+    }
+
+    .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 30px rgba(56,189,248,0.35);
+    }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="navbar glass_nav">
+    <div class="logo">
+        <img class="img-logo" src="assets/images/hypernotify.png" alt="Logo Hypernotify" />
+    </div>
+
+    <div class="menu-toggle" onclick="toggleMenu()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <div class="nav-links" id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#manfaat">Manfaat</a>
+      <a href="#proyek">Proyek</a>
+      <a href="#portofolio">Portofolio</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#Pricing">Pricing</a>
+      <a href="#kontak">Kontak</a>
+      <!-- <div class="lang-toggle">
+        <button id="btn-id" onclick="setLanguage('id')">ID</button>
+        <button id="btn-en" onclick="setLanguage('en')">EN</button>
+      </div> -->
+    </div>
+    
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+    <div>
+      <h5>Selamat datang di <span class="t-yellow">HyperNotify</span></h5>
+      <h1>Kembangkan<br>Bisnismu ke Digital</h1>
+      <p>
+        Kami menjadikan produkmu menjadi digital.
+        solusi premium untuk bisnis anda. Menaikan Kepercayaan & Menambah Pelanggan.
+      </p>
+      <a class="glass glass_btn" href="#"><i class="fa-brands fa-whatsapp"></i> Hubungi Kami →</a>
+    </div>
+
+    <div>
+      <!-- GANTI IMAGE SESUAI KEBUTUHAN -->
+      <img src="assets/images/from_offline_to_online.png" alt="Hypernotify Artboard">
+    </div>
+  </div>
+</section>
+<section>
+  <!-- FEATURES -->
+  <h3>Kenapa pilih kami</h3>
+  <div class="features">
+    <div class="feature">
+      <i class="fa-regular fa-clock"></i>
+      <h3>Work by Professional</h3>
+      <p>Pengalaman Lebih dari 10 Tahun+</p>
+    </div>
+
+    <div class="feature">
+      <i class="fa-solid fa-stopwatch"></i>
+      <h3>Fast Delivery</h3>
+      <p>Pengerjaan Cepat, Sesuai dan Tepat Waktu</p>
+    </div>
+
+    <div class="feature">
+      <i class="fa-solid fa-users"></i>
+      <h3>Helpful Staff</h3>
+      <p>Tersedia Bantuan dan Konsultasi</p>
+    </div>
+
+    <div class="feature">
+      <i class="fa-solid fa-layer-group"></i>
+      <h3>Maintained</h3>
+      <p>Proses Pengerjaan Rapih & Aman</p>
+    </div>
+  </div>
+</section>
+
+<section id="manfaat">
+  <h2 class="mb-h">Manfaat</h2>
+  <p class="span-small t-yellow">produk di digitalisasi</p>
+  <div class="grid">
+    <!-- <div class="glass">⚡ Menarik Kepercayaan Lebih: Masyarakat sudah Cerdas, Banyak orang yang melihat produk itu sekarang dari kekuatan Brand nya. Dengan memperluas jangkauan merek, peluang menjadi lebih tinggi.</div> -->
+    <div class="glass r2"><h3>📱 Meningkatkan Visibilitas Online:</h3><p>Website yang Profesional Dengan website yang dirancang dengan baik dan responsif, bisnis kamu dapat lebih mudah ditemukan oleh calon pelanggan. Website yang optimal juga memberikan kesan profesional yang meningkatkan kepercayaan dan kredibilitas.</p></div>
+    <div class="glass r2"><h3>🎨 Desain Premium & Menarik:</h3><p>Desain yang menarik dan user-friendly memastikan pengunjung merasa nyaman dan betah berada di website, yang mengarah pada lebih banyak interaksi dan konversi.</p></div>
+    <div class="glass r2"><h3>📱 Meningkatkan Brand Awareness: Branding yang Konsisten:</h3><p>Jasa desain grafis dan branding membantu menciptakan identitas visual yang kuat dan konsisten, yang akan memudahkan pelanggan untuk mengenali dan mengingat brand kamu.</p></div>
+    <div class="glass r2"><h3>📈 Meningkatkan Kepercayaan dan Loyalitas Pelanggan:</h3><p>Website yang Aman dan Terpercaya: Dengan memastikan website kamu aman, terutama dalam hal transaksi online, kamu membantu membangun rasa percaya dari pelanggan yang akan kembali berbisnis dengan mereka.</p></div>
+  </div>
+</section>
+
+<section id="proyek">
+  <h2 class="mb-h">Proyek</h2>
+  <p class="span-small t-yellow">Kami megerjakan proyek</p>
+  <div class="grid">
+    <div class="glass">Industri Makanan & Minuman</div>
+    <div class="glass">Cafe & Restaurant</div>
+    <div class="glass">Property & Villa</div>
+    <div class="glass">Salon & Beauty</div>
+    <div class="glass">Company Profile & Personal Branding</div>
+    <div class="glass">Sistem Digital</div>
+  </div>
+</section>
+
+<section id="Pricing" style="min-height: 100vh; background:black;">
+  <h2 class="mb-h">Priece List</h2>
+  <p class="span-small t-yellow">Website</p>
+  <!-- <div class="grid">
+    <div class="glass">Basic</div>
+    <div class="glass">Advanced</div>
+    <div class="glass">Professional</div>
+  </div> -->
+
+    <div class="pricing-wrapper">
+
+    <!-- Starter -->
+    <div class="pricing-card">
+        <h3>Paket Website Biasa</h3>
+        <div class="old-price"><del>Rp.2.000.000 / Harga normal</del></div>
+        <div class="price">Rp.1.650.000<span></span></div>
+        <div class="desc">
+            Ideal untuk Website Sales Pages, Landing Pages, Portofolio, Simple Company Profile.
+        </div>
+
+        <ul>
+            <li>1 Halaman Awal</li>
+            <li>Free Hosting & Domain</li>
+            <li>Free 1x Revisi Konten</li>
+            <li>Free 1x Revisi Design</li>
+            <li>Free Sertifikat HTTPS (SSL)</li>
+            <li>Tombol Whatsapp</li>
+            <li>Pengerjaan Estimasi 7 Hari Kerja</li>
+        </ul>
+
+        <div class="more">Show more features</div>
+        <button class="btn">Pesan sekarang</button>
+    </div>
+
+    <!-- Premium -->
+    <div class="pricing-card popular">
+        <div class="badge">Paling Popular</div>
+        <h3>Paket Website Premium</h3>
+        <div class="old-price"><del>Rp.3.000.000 / Harga normal</del></div>
+        <div class="price">Rp.2.000.000 <span></span></div>
+        <div class="desc">
+            Ideal untuk Bisnis UMKM
+        </div>
+
+        <ul>
+            <li>1 Halaman Awal</li>
+            <li>Free Hosting & Domain</li>
+            <li>Free 1x Revisi Konten</li>
+            <li>Free 1x Revisi Design</li>
+            <li>Free Sertifikat HTTPS (SSL)</li>
+            <li>Tombol Whatsapp</li>
+            <li>Pengerjaan Estimasi 7 Hari Kerja</li>
+        </ul>
+
+        <div class="more">Show more features</div>
+        <button class="btn">Pesan sekarang</button>
+    </div>
+
+    <!-- Turbo -->
+    <div class="pricing-card">
+        <div class="badge-right">FREE SSL</div>
+        <h3>Custom</h3>
+        <div class="old-price"><del>Rp.5.000.000 / Harga Mulai Dari</del></div>
+        <div class="price">Rp.3.000.000 <span></span></div>
+        <div class="desc">
+            Ideal untuk Bisnis Yang Ingin Custom Design
+        </div>
+
+            <ul>
+            <li>1 Halaman Awal</li>
+            <li>Free Hosting & Domain</li>
+            <li>Free 1x Revisi Konten</li>
+            <li>Free 1x Revisi Design</li>
+            <li>Free Sertifikat HTTPS (SSL)</li>
+            <li>Tombol Whatsapp</li>
+            <li>Pengerjaan Estimasi 7 Hari Kerja</li>
+        </ul>
+
+        <div class="more">Show more features</div>
+        <button class="btn">Pesan sekarang</button>
+    </div>
+
+</div>
+
+</section>
+
+<section id="portofolio">
+  <h2>Portofolio</h2>
+  <div class="grid">
+    <div class="glass">Landing Page</div>
+    <div class="glass">Instagram Mangement</div>
+    <div class="glass">Advertising</div>
+    <div class="glass">Sistem Digital</div>
+  </div>
+</section>
+
+<section id="gallery">
+  <h2>Gallery</h2>
+  <div class="grid gallery">
+    <!-- <img src="https://picsum.photos/500/300?1">
+    <img src="https://picsum.photos/500/300?2">
+    <img src="https://picsum.photos/500/300?3"> -->
+    <img src="https://www.shutterstock.com/image-vector/coming-soon-futuristic-text-scifi-600nw-2646174085.jpg">
+    <img src="https://www.shutterstock.com/image-vector/coming-soon-futuristic-text-scifi-600nw-2646174085.jpg">
+    <img src="https://www.shutterstock.com/image-vector/coming-soon-futuristic-text-scifi-600nw-2646174085.jpg">
+  </div>
+</section>
+
+<section id="testimoni">
+  <h2>Testimoni</h2>
+</section>
+
+<!-- <section id="layanan">
+  <h2>Layanan</h2>
+  <div class="grid">
+    <div class="glass">Web Development</div>
+    <div class="glass">Landing Page</div>
+    <div class="glass">UI/UX</div>
+    <div class="glass">Maintenance</div>
+  </div>
+</section> -->
+
+<section id="kontak">
+  <h2>Kontak Kami</h2>
+  <div class="glass">
+    <p>Email: creative.hypernotify@gmail.com</p>
+    <!-- <p>WhatsApp: +62 800-0000-0000</p> -->
+    <p>WhatsApp: +62 </p>
+  </div>
+</section>
+
+<a href="https://wa.me/6281234567890" target="_blank" class="whatsapp"><img src="https://media3.giphy.com/media/v1.Y2lkPTZjMDliOTUyMWp3cTh5emZ2OXV4bHMyZHNiYTB3MHBsYmsybWplYjk4cTZla3RqbyZlcD12MV9zdGlja2Vyc19zZWFyY2gmY3Q9cw/OrNkIcgmjBQeFM1vEs/200w.gif" style="height:100px;"/></a>
+
+
+<script>
+function toggleMenu() {
+  document.getElementById("navLinks").classList.toggle("active");
+}
+
+</script>
+
+</body>
+</html>
